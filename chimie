@@ -1,0 +1,44 @@
+#include <iostream>
+int main()
+{
+string nom;
+double volume;
+double ph;
+Flacon(string n, double v, double p)
+cout << flacon;
+class Flacon {
+private:
+    string nom;
+    double volume;
+    double ph;
+
+public:
+    // Constructeur
+    Flacon(string n, double v, double p)
+        : nom(n), volume(v), ph(p) {}
+
+    // Méthode etiquette
+    ostream& etiquette(ostream& sortie) const {
+        sortie << nom << " : " << volume << " ml, pH " << ph;
+        return sortie;
+    }
+
+    // Opérateur <<
+    friend ostream& operator<<(ostream& os, const Flacon& f) {
+        return f.etiquette(os);
+    }
+
+    // Opérateur +
+    Flacon operator+(const Flacon& f) const {
+        string nouveau_nom = nom + " + " + f.nom;
+        double nouveau_volume = volume + f.volume;
+
+        double concentration =
+            (volume * pow(10.0, -ph) +
+             f.volume * pow(10.0, -f.ph)) / nouveau_volume;
+
+        double nouveau_ph = -log10(concentration);
+
+        return Flacon(nouveau_nom, nouveau_volume, nouveau_ph);
+    }
+};
